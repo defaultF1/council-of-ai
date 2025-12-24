@@ -1,0 +1,74 @@
+.card {
+    border-radius: var(--radius-lg);
+    transition: all var(--transition-base);
+}
+
+/* Padding */
+.card-padding-none {
+    padding: 0;
+}
+
+.card-padding-sm {
+    padding: var(--space-sm);
+}
+
+.card-padding-md {
+    padding: var(--space-md);
+}
+
+.card-padding-lg {
+    padding: var(--space-lg);
+}
+
+/* Variants */
+.card-default {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+}
+
+.card-elevated {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-md);
+}
+
+.card-outlined {
+    background: transparent;
+    border: 1px solid var(--border-subtle);
+}
+
+.card-glass {
+    background: linear-gradient(135deg,
+            rgba(255, 255, 255, 0.05) 0%,
+            rgba(255, 255, 255, 0.02) 100%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-subtle);
+}
+
+/* Hoverable */
+.card-hoverable {
+    cursor: pointer;
+}
+
+.card-hoverable:hover {
+    border-color: var(--glow-color, var(--accent-gold));
+    box-shadow: 0 0 20px var(--glow-color, rgba(212, 168, 83, 0.2));
+}
+
+/* Subcomponents */
+.card-header {
+    padding-bottom: var(--space-md);
+    border-bottom: 1px solid var(--border-subtle);
+    margin-bottom: var(--space-md);
+}
+
+.card-content {
+    flex: 1;
+}
+
+.card-footer {
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--border-subtle);
+    margin-top: var(--space-md);
+}

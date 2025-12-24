@@ -1,0 +1,152 @@
+.final-verdict {
+    position: relative;
+    background: linear-gradient(135deg,
+            rgba(212, 168, 83, 0.1) 0%,
+            var(--bg-secondary) 30%,
+            var(--bg-secondary) 100%);
+    border: 2px solid var(--accent-gold);
+    box-shadow: var(--glow-gold);
+}
+
+.verdict-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    margin-bottom: var(--space-xl);
+}
+
+.verdict-trophy {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, var(--accent-gold), #b8922f);
+    border-radius: 50%;
+    color: #0a0a0f;
+    box-shadow: var(--glow-gold);
+}
+
+.verdict-title h3 {
+    font-size: 1.5rem;
+    color: var(--accent-gold);
+    margin-bottom: 0.25rem;
+}
+
+.verdict-title p {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+}
+
+.verdict-winner {
+    margin-bottom: var(--space-xl);
+}
+
+.winner-card {
+    padding: var(--space-lg);
+    background: var(--model-bg);
+    border: 1px solid var(--model-color);
+    border-radius: var(--radius-lg);
+}
+
+.winner-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    margin-bottom: var(--space-md);
+}
+
+.winner-icon {
+    font-size: 2rem;
+}
+
+.winner-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.winner-name {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--model-color);
+}
+
+.winner-response {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--text-primary);
+    white-space: pre-wrap;
+}
+
+.verdict-summary {
+    padding: var(--space-md);
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-xl);
+}
+
+.verdict-summary h4 {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: var(--space-sm);
+}
+
+.verdict-summary p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.verdict-support h4 {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: var(--space-md);
+}
+
+.support-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.support-item {
+    padding: var(--space-md);
+    background: var(--bg-card);
+    border-left: 3px solid var(--model-color);
+    border-radius: var(--radius-md);
+}
+
+.support-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-sm);
+}
+
+.support-icon {
+    font-size: 1rem;
+}
+
+.support-name {
+    font-weight: 600;
+    color: var(--model-color);
+}
+
+.support-agrees {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-left: auto;
+    font-size: 0.75rem;
+    color: var(--accent-success);
+}
+
+.support-statement {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}

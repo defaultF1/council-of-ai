@@ -1,0 +1,145 @@
+/* Full-width Stage Indicator Timeline */
+.stage-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: var(--space-md) var(--space-lg);
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+}
+
+.stage-item-wrapper {
+    display: flex;
+    align-items: center;
+    flex: 1;
+}
+
+.stage-item-wrapper:last-child {
+    flex: 0;
+}
+
+.stage-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-base);
+    white-space: nowrap;
+}
+
+.stage-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--bg-tertiary);
+    color: var(--text-muted);
+    transition: all var(--transition-base);
+    flex-shrink: 0;
+}
+
+.stage-icon svg {
+    width: 14px;
+    height: 14px;
+}
+
+.stage-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.stage-number {
+    font-size: 0.625rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+}
+
+.stage-label {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+/* Connector Line */
+.stage-connector {
+    flex: 1;
+    height: 2px;
+    background: var(--border-subtle);
+    margin: 0 var(--space-sm);
+    min-width: 20px;
+}
+
+.connector-completed {
+    background: linear-gradient(90deg, var(--accent-success), var(--accent-success));
+}
+
+/* Active State */
+.stage-active {
+    background: var(--accent-gold-dim);
+}
+
+.stage-active .stage-icon {
+    background: var(--accent-gold);
+    color: #0a0a0f;
+    box-shadow: 0 0 12px rgba(212, 168, 83, 0.4);
+}
+
+.stage-active .stage-label {
+    color: var(--accent-gold);
+    font-weight: 600;
+}
+
+.stage-spinner {
+    animation: spin 1s linear infinite;
+}
+
+/* Completed State */
+.stage-completed .stage-icon {
+    background: var(--accent-success);
+    color: white;
+}
+
+.stage-completed .stage-label {
+    color: var(--text-primary);
+}
+
+/* Pending State */
+.stage-pending {
+    opacity: 0.5;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .stage-indicator {
+        padding: var(--space-sm) var(--space-md);
+    }
+
+    .stage-content {
+        display: none;
+    }
+
+    .stage-active .stage-content {
+        display: flex;
+    }
+
+    .stage-connector {
+        min-width: 10px;
+    }
+}
+
+@media (max-width: 600px) {
+    .stage-item {
+        padding: var(--space-xs);
+    }
+
+    .stage-icon {
+        width: 24px;
+        height: 24px;
+    }
+}

@@ -1,0 +1,151 @@
+.model-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: all var(--transition-base);
+    border-color: var(--model-color);
+    position: relative;
+}
+
+.model-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+.model-card-winner {
+    border: 2px solid var(--accent-gold);
+    box-shadow: var(--glow-gold);
+}
+
+.model-card-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding-bottom: var(--space-sm);
+    border-bottom: 1px solid var(--border-subtle);
+    margin-bottom: var(--space-sm);
+}
+
+.model-identity {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    flex: 1;
+    min-width: 0;
+}
+
+.model-icon {
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.model-icon-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.model-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.model-name {
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.model-company {
+    font-size: 0.6875rem;
+    color: var(--text-muted);
+}
+
+/* Hide badge on compact layout */
+.model-card-header .badge {
+    display: none;
+}
+
+.model-card-content {
+    flex: 1;
+    min-height: 100px;
+    max-height: 180px;
+    overflow-y: auto;
+}
+
+.model-response {
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    white-space: pre-wrap;
+}
+
+.model-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    height: 100%;
+    min-height: 80px;
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+}
+
+.loading-spinner {
+    color: var(--model-color, var(--accent-gold));
+    animation: spin 1s linear infinite;
+}
+
+.model-error {
+    padding: var(--space-sm);
+    background: rgba(239, 68, 68, 0.1);
+    border-radius: var(--radius-sm);
+    color: var(--accent-error);
+    font-size: 0.75rem;
+}
+
+.winner-badge {
+    position: absolute;
+    top: -8px;
+    right: var(--space-sm);
+    padding: 0.125rem 0.5rem;
+    background: linear-gradient(135deg, var(--accent-gold), #b8922f);
+    color: #0a0a0f;
+    font-size: 0.625rem;
+    font-weight: 600;
+    border-radius: var(--radius-full);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Skeleton */
+.model-card-skeleton {
+    opacity: 0.7;
+}
+
+.skeleton-lines {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.skeleton-line {
+    height: 12px;
+    background: linear-gradient(90deg,
+            var(--bg-tertiary) 25%,
+            var(--bg-glass) 50%,
+            var(--bg-tertiary) 75%);
+    background-size: 200% 100%;
+    border-radius: var(--radius-sm);
+    animation: shimmer 1.5s infinite;
+}
