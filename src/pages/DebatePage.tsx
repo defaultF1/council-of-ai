@@ -60,6 +60,13 @@ export function DebatePage() {
         }
     }, [sessionId, loadSession, setActiveSessionId]);
 
+    // Set debateEnded when loading a session that has a verdict
+    useEffect(() => {
+        if (session?.isComplete && verdict) {
+            setDebateEnded(true);
+        }
+    }, [session?.isComplete, verdict]);
+
     // Auto-scroll disabled during debate - let user control scrolling
     // Only scroll once when new messages are first loaded
     const hasScrolledRef = useRef(false);

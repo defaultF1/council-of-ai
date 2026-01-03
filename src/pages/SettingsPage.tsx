@@ -1,6 +1,6 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Key, Users, Gauge, Save, RotateCcw, Check, Eye, EyeOff, Plus, Trash2, Upload, Palette } from 'lucide-react';
+import { Key, Users, Gauge, Save, RotateCcw, Check, Eye, EyeOff, Plus, Trash2, Upload, Palette, ExternalLink, Sparkles } from 'lucide-react';
 import { Header } from '../components/layout';
 import { Card, Button, Input, Badge } from '../components/ui';
 import { useSettings } from '../hooks';
@@ -36,6 +36,11 @@ export function SettingsPage() {
     const [customBgColor, setCustomBgColor] = useState(COLOR_PRESETS[0].bg);
     const [customLogo, setCustomLogo] = useState<string | undefined>(undefined);
     const fileInputRef = useRef<HTMLInputElement>(null);
+
+    // Scroll to top when component mounts
+    useEffect(() => {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+    }, []);
 
     const handleSaveApiKey = () => {
         updateSettings({ apiKey: tempApiKey });
@@ -424,6 +429,99 @@ export function SettingsPage() {
                                 </div>
                             </div>
                         )}
+                    </Card>
+                </motion.div>
+
+                {/* Free API Keys Section */}
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.05 }}
+                >
+                    <Card variant="glass" padding="lg" className="settings-section free-api-section">
+                        <div className="section-header">
+                            <div className="section-icon sparkle-icon">
+                                <Sparkles size={24} />
+                            </div>
+                            <div className="section-info">
+                                <h3>Get Free API Keys</h3>
+                                <p>These providers offer free tiers to get you started with AI debates</p>
+                            </div>
+                        </div>
+
+                        <div className="free-api-grid">
+                            <a
+                                href="https://aistudio.google.com/app/apikey"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="free-api-card"
+                            >
+                                <div className="free-api-header">
+                                    <img src="/assets/ai-logos/gemini.png" alt="Google" className="free-api-logo" />
+                                    <div className="free-api-info">
+                                        <span className="free-api-name">Google AI Studio</span>
+                                        <span className="free-api-model">Gemini 2.5 Flash</span>
+                                    </div>
+                                    <ExternalLink size={16} className="free-api-arrow" />
+                                </div>
+                                <p className="free-api-desc">Generous free tier with 1M+ tokens/minute</p>
+                                <Badge variant="success" size="sm">Recommended</Badge>
+                            </a>
+
+                            <a
+                                href="https://console.groq.com/keys"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="free-api-card"
+                            >
+                                <div className="free-api-header">
+                                    <div className="free-api-logo-placeholder groq">G</div>
+                                    <div className="free-api-info">
+                                        <span className="free-api-name">Groq Cloud</span>
+                                        <span className="free-api-model">Llama 3.3, DeepSeek</span>
+                                    </div>
+                                    <ExternalLink size={16} className="free-api-arrow" />
+                                </div>
+                                <p className="free-api-desc">Lightning-fast inference, 14K+ requests/day</p>
+                                <Badge variant="success" size="sm">Free Tier</Badge>
+                            </a>
+
+                            <a
+                                href="https://openrouter.ai/keys"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="free-api-card"
+                            >
+                                <div className="free-api-header">
+                                    <div className="free-api-logo-placeholder openrouter">OR</div>
+                                    <div className="free-api-info">
+                                        <span className="free-api-name">OpenRouter</span>
+                                        <span className="free-api-model">Multiple Free Models</span>
+                                    </div>
+                                    <ExternalLink size={16} className="free-api-arrow" />
+                                </div>
+                                <p className="free-api-desc">Access free models like DeepSeek, Toppy, Zephyr</p>
+                                <Badge variant="warning" size="sm">Some Free</Badge>
+                            </a>
+
+                            <a
+                                href="https://api.together.ai/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="free-api-card"
+                            >
+                                <div className="free-api-header">
+                                    <div className="free-api-logo-placeholder together">T</div>
+                                    <div className="free-api-info">
+                                        <span className="free-api-name">Together AI</span>
+                                        <span className="free-api-model">Llama, DeepSeek</span>
+                                    </div>
+                                    <ExternalLink size={16} className="free-api-arrow" />
+                                </div>
+                                <p className="free-api-desc">$25 in free credits on signup</p>
+                                <Badge variant="success" size="sm">$25 Free</Badge>
+                            </a>
+                        </div>
                     </Card>
                 </motion.div>
 

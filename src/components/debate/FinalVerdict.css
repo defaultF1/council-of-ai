@@ -79,6 +79,77 @@
     white-space: pre-wrap;
 }
 
+/* Scoring Criteria */
+.verdict-scores {
+    margin-bottom: var(--space-xl);
+    padding: var(--space-md);
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-lg);
+}
+
+.scores-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-md);
+    color: var(--accent-gold);
+}
+
+.scores-header h4 {
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0;
+}
+
+.scores-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-md);
+}
+
+.score-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.score-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.score-name {
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--text-primary);
+}
+
+.score-value {
+    font-weight: 700;
+    font-size: 0.875rem;
+    color: var(--accent-gold);
+}
+
+.score-bar-bg {
+    height: 8px;
+    background: var(--bg-primary);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.score-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-gold), #e8c964);
+    border-radius: var(--radius-full);
+}
+
+.score-desc {
+    font-size: 0.6875rem;
+    color: var(--text-muted);
+}
+
 .verdict-summary {
     padding: var(--space-md);
     background: var(--bg-tertiary);

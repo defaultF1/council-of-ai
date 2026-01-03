@@ -78,8 +78,8 @@
 
 .model-card-content {
     flex: 1;
-    min-height: 100px;
-    max-height: 180px;
+    min-height: 150px;
+    max-height: 300px;
     overflow-y: auto;
 }
 

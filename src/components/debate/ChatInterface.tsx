@@ -1,6 +1,6 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronDown, ChevronUp, Send, MessageCircle, StopCircle, RefreshCw, User } from 'lucide-react';
+import { ChevronDown, ChevronUp, Send, MessageCircle, StopCircle, RefreshCw, User, ArrowDown } from 'lucide-react';
 import type { DebateMessage as DebateMessageType } from '../../types';
 import { AI_MODELS, type AIModelId } from '../../styles/theme';
 import './ChatInterface.css';
@@ -40,7 +40,10 @@ export function ChatInterface({
     const [isExpanded, setIsExpanded] = useState(true);
     const [userInput, setUserInput] = useState('');
     const [showEndConfirm, setShowEndConfirm] = useState(false);
+    const [isUserScrolledUp, setIsUserScrolledUp] = useState(false);
+    const [showScrollButton, setShowScrollButton] = useState(false);
     const messagesEndRef = useRef<HTMLDivElement>(null);
+    const messagesContainerRef = useRef<HTMLDivElement>(null);
     const inputRef = useRef<HTMLTextAreaElement>(null);
 
     // Combine AI and user messages, sort by timestamp
@@ -48,12 +51,32 @@ export function ChatInterface({
         (a, b) => new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime()
     );
 
-    // Auto-scroll to bottom when new messages arrive
+    // Handle scroll events to detect when user scrolls up
+    const handleScroll = useCallback(() => {
+        if (!messagesContainerRef.current) return;
+
+        const { scrollTop, scrollHeight, clientHeight } = messagesContainerRef.current;
+        const isAtBottom = scrollHeight - scrollTop - clientHeight < 50;
+
+        setIsUserScrolledUp(!isAtBottom);
+        setShowScrollButton(!isAtBottom && allMessages.length > 3);
+    }, [allMessages.length]);
+
+    // Scroll to bottom function
+    const scrollToBottom = useCallback(() => {
+        if (messagesEndRef.current) {
+            messagesEndRef.current.scrollIntoView({ behavior: 'smooth' });
+            setIsUserScrolledUp(false);
+            setShowScrollButton(false);
+        }
+    }, []);
+
+    // Only auto-scroll when user is at bottom OR when new messages arrive while loading
     useEffect(() => {
-        if (isExpanded && messagesEndRef.current) {
+        if (isExpanded && messagesEndRef.current && !isUserScrolledUp) {
             messagesEndRef.current.scrollIntoView({ behavior: 'smooth' });
         }
-    }, [allMessages, isExpanded]);
+    }, [allMessages.length, isExpanded, isUserScrolledUp]);
 
     const handleSendMessage = () => {
         if (userInput.trim() && onUserMessage) {
@@ -197,7 +220,11 @@ export function ChatInterface({
                         exit={{ height: 0, opacity: 0 }}
                         className="chat-body"
                     >
-                        <div className="chat-messages">
+                        <div
+                            className="chat-messages"
+                            ref={messagesContainerRef}
+                            onScroll={handleScroll}
+                        >
                             {allMessages.map((msg) => {
                                 const isUser = 'isUser' in msg && msg.isUser;
 
@@ -296,7 +323,22 @@ export function ChatInterface({
                             <div ref={messagesEndRef} />
                         </div>
 
-                        {/* User Input Area */}
+                        {/* Scroll to Bottom Button */}
+                        <AnimatePresence>
+                            {showScrollButton && (
+                                <motion.button
+                                    initial={{ opacity: 0, scale: 0.8 }}
+                                    animate={{ opacity: 1, scale: 1 }}
+                                    exit={{ opacity: 0, scale: 0.8 }}
+                                    className="scroll-to-bottom-btn"
+                                    onClick={scrollToBottom}
+                                    title="Scroll to latest messages"
+                                >
+                                    <ArrowDown size={18} />
+                                </motion.button>
+                            )}
+                        </AnimatePresence>
+
                         {isUserInputEnabled && !isDebateComplete && (
                             <div className="chat-input-area">
                                 <textarea

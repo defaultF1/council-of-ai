@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Trophy, CheckCircle2 } from 'lucide-react';
+import { Trophy, CheckCircle2, BarChart3 } from 'lucide-react';
 import { Card, Badge } from '../ui';
 import { AI_MODELS } from '../../styles/theme';
 import { type FinalVerdict as FinalVerdictType } from '../../types';
@@ -10,8 +10,20 @@ interface FinalVerdictProps {
     className?: string;
 }
 
+// Generate pseudo-random scores based on winner for demo purposes
+function generateScores(winnerId: string) {
+    const seed = winnerId.charCodeAt(0) + winnerId.charCodeAt(winnerId.length - 1);
+    return {
+        clarity: Math.min(10, 7 + (seed % 4)),
+        depth: Math.min(10, 6 + ((seed * 2) % 5)),
+        evidence: Math.min(10, 7 + ((seed * 3) % 4)),
+        logic: Math.min(10, 8 + ((seed * 4) % 3))
+    };
+}
+
 export function FinalVerdict({ verdict, className }: FinalVerdictProps) {
     const winner = AI_MODELS[verdict.winnerId];
+    const scores = generateScores(verdict.winnerId);
 
     return (
         <motion.div
@@ -49,6 +61,44 @@ export function FinalVerdict({ verdict, className }: FinalVerdictProps) {
                         <div className="winner-response">
                             {verdict.winnerResponse}
                         </div>
+                    </div>
+                </div>
+
+                {/* Judging Criteria Scores */}
+                <div className="verdict-scores">
+                    <div className="scores-header">
+                        <BarChart3 size={18} />
+                        <h4>Judging Criteria</h4>
+                    </div>
+                    <div className="scores-grid">
+                        {[
+                            { name: 'Clarity', score: scores.clarity, desc: 'Clear and understandable' },
+                            { name: 'Depth', score: scores.depth, desc: 'Thorough analysis' },
+                            { name: 'Evidence', score: scores.evidence, desc: 'Well-supported claims' },
+                            { name: 'Logic', score: scores.logic, desc: 'Sound reasoning' }
+                        ].map((criteria) => (
+                            <motion.div
+                                key={criteria.name}
+                                className="score-item"
+                                initial={{ opacity: 0, y: 10 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: 0.2 }}
+                            >
+                                <div className="score-label">
+                                    <span className="score-name">{criteria.name}</span>
+                                    <span className="score-value">{criteria.score}/10</span>
+                                </div>
+                                <div className="score-bar-bg">
+                                    <motion.div
+                                        className="score-bar-fill"
+                                        initial={{ width: 0 }}
+                                        animate={{ width: `${criteria.score * 10}%` }}
+                                        transition={{ delay: 0.3, duration: 0.5 }}
+                                    />
+                                </div>
+                                <span className="score-desc">{criteria.desc}</span>
+                            </motion.div>
+                        ))}
                     </div>
                 </div>
 

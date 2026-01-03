@@ -416,6 +416,31 @@
     }
 }
 
+/* Scroll to Bottom Button */
+.scroll-to-bottom-btn {
+    position: absolute;
+    bottom: 80px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--accent-gold);
+    border: none;
+    color: #0a0a0f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-fast);
+    z-index: 10;
+}
+
+.scroll-to-bottom-btn:hover {
+    background: #e5c56e;
+    transform: scale(1.1);
+}
+
 /* User Input Area */
 .chat-input-area {
     display: flex;

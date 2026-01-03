@@ -428,6 +428,107 @@
     color: var(--text-muted);
 }
 
+/* Free API Keys Section */
+.free-api-section .sparkle-icon {
+    background: linear-gradient(135deg, rgba(59, 251, 150, 0.2), rgba(56, 189, 248, 0.2));
+    color: #3bfb96;
+}
+
+.free-api-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--space-md);
+}
+
+.free-api-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    transition: all var(--transition-fast);
+}
+
+.free-api-card:hover {
+    border-color: var(--accent-gold);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.free-api-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.free-api-logo {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+}
+
+.free-api-logo-placeholder {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.75rem;
+    color: white;
+}
+
+.free-api-logo-placeholder.groq {
+    background: linear-gradient(135deg, #ff6b35, #f7931e);
+}
+
+.free-api-logo-placeholder.openrouter {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+}
+
+.free-api-logo-placeholder.together {
+    background: linear-gradient(135deg, #14b8a6, #06b6d4);
+}
+
+.free-api-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.free-api-name {
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--text-primary);
+}
+
+.free-api-model {
+    font-size: 0.6875rem;
+    color: var(--text-muted);
+}
+
+.free-api-arrow {
+    color: var(--text-muted);
+    transition: color var(--transition-fast);
+}
+
+.free-api-card:hover .free-api-arrow {
+    color: var(--accent-gold);
+}
+
+.free-api-desc {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+    margin: 0;
+}
+
 /* Reset Section */
 .reset-section {
     display: flex;

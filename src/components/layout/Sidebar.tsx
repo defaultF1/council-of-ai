@@ -74,7 +74,7 @@ export function Sidebar({
                 {/* Header */}
                 <div className="sidebar-header">
                     <div className="sidebar-logo">
-                        <img src="/assets/logo.png" alt="LLM Council" className="logo-icon-img" />
+                        <img src="/assets/logo.png" alt="LLM DEBATE" className="logo-icon-img" />
                         <AnimatePresence>
                             {!isCollapsed && (
                                 <motion.span
@@ -83,7 +83,7 @@ export function Sidebar({
                                     animate={{ opacity: 1 }}
                                     exit={{ opacity: 0 }}
                                 >
-                                    LLM Council
+                                    LLM DEBATE
                                 </motion.span>
                             )}
                         </AnimatePresence>
